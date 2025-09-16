@@ -1,0 +1,48 @@
+{
+  "version": "1.0",
+  "name": "EbookDeliverySupport",
+  "triggers": [
+    {
+      "type": "keyword",
+      "keywords": [
+        "ebook",
+        "não recebi",
+        "link",
+        "pedido",
+        "reenvio"
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "id": "start",
+      "type": "message",
+      "text": "Olá! Posso localizar seu pedido pelo e‑mail. Digite o e‑mail da compra."
+    },
+    {
+      "id": "askEmail",
+      "type": "user_input",
+      "var": "email"
+    },
+    {
+      "id": "check",
+      "type": "action",
+      "action": "webhook",
+      "url": "https://YOUR_DOMAIN/api/bot-check-order",
+      "method": "POST",
+      "payload": {
+        "email": "{{email}}"
+      }
+    },
+    {
+      "id": "ok",
+      "type": "message",
+      "text": "Encontrei! Enviando novo link de download que expira em 72h."
+    },
+    {
+      "id": "fail",
+      "type": "message",
+      "text": "Não localizei. Verifique o e‑mail digitado ou finalize o pagamento pelo link: {{checkout_url}}."
+    }
+  ]
+}

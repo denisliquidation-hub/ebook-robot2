@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seu eBook — Resultado em 7 Dias</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="description" content="Aprenda o método comprovado em um guia direto, prático e aplicável.">
+<style>
+  body{font-family: system-ui, Arial; margin:0; background:#0b0f16; color:#e8eef7;}
+  .wrap{max-width:920px;margin:0 auto;padding:28px;}
+  .hero{display:flex;gap:28px;flex-wrap:wrap;align-items:center}
+  .hero img{width:280px;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.4)}
+  h1{font-size:clamp(28px,3vw,44px);line-height:1.1;margin:.2em 0}
+  .bullet{display:flex;gap:10px;margin:10px 0}
+  .card{background:#121826;border:1px solid #1f2b3b;padding:18px;border-radius:12px}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+  .btn{background:#39d353;color:#031; border:none; padding:14px 18px;border-radius:10px;
+    font-weight:700; cursor:pointer; font-size:16px}
+  .guarantee{font-size:14px;opacity:.8}
+  footer{opacity:.6;margin-top:30px;font-size:13px}
+  a{color:#8bd3ff}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <img src="cover.png" alt="Capa do eBook">
+    <div>
+      <h1>Controle do Caos — Guia Direto para Consistência</h1>
+      <p>Sem enrolação: 1 guia prático, 7 dias de aplicação, progresso real. Aprenda **o que funciona** e corte o resto.</p>
+      <div class="bullet">✅ Passo a passo simples e objetivo</div>
+      <div class="bullet">✅ Checklists, exemplos reais e templates</div>
+      <div class="bullet">✅ Acesso imediato (cartão/Pix) — preço único **$25**</div>
+      <div class="cta">
+        <button class="btn" onclick="comprar()">Quero agora</button>
+        <div class="guarantee">Garantia incondicional de 7 dias</div>
+      </div>
+    </div>
+  </div>
+  <div class="card" style="margin-top:22px">
+    <h3>O que você leva</h3>
+    <ul>
+      <li>eBook em PDF (acesso em até 1 minuto após o pagamento).</li>
+      <li>Atualizações futuras do conteúdo.</li>
+      <li>Suporte básico automático por WhatsApp/e-mail.</li>
+    </ul>
+  </div>
+  <footer>
+    <a href="../legal/privacy.html">Privacidade</a> • 
+    <a href="../legal/refund.html">Reembolso</a> • 
+    <a href="../legal/terms.html">Termos</a>
+  </footer>
+</div>
+<script>
+async function comprar(){
+  const email = prompt("Digite seu e-mail:");
+  const phone = prompt("Seu WhatsApp com DDD:");
+  const r = await fetch('/api/create-checkout-session', {
+    method:"POST",
+    headers:{"Content-Type":"application/json"},
+    body: JSON.stringify({ email, phone })
+  });
+  const data = await r.json();
+  if (data.url) location.href = data.url; else alert("Erro ao criar checkout");
+}
+</script>
+</body>
+</html>

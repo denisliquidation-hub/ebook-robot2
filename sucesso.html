@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pagamento aprovado — Ofertas Exclusivas</title>
+<style>
+  body{font-family:system-ui,Arial;background:#0b0f16;color:#e8eef7;margin:0}
+  .wrap{max-width:860px;margin:0 auto;padding:28px}
+  .card{background:#121826;border:1px solid #1f2b3b;padding:22px;border-radius:12px;margin:16px 0}
+  .btn{background:#ffd33d;color:#241a00;border:none;padding:14px 18px;border-radius:10px;font-weight:800;cursor:pointer}
+  .muted{opacity:.8}
+  .row{display:flex;gap:16px;flex-wrap:wrap}
+  .half{flex:1;min-width:280px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Compra confirmada ✅</h1>
+  <p>Seu eBook será enviado por WhatsApp e e-mail em instantes (link expira em 72h).</p>
+
+  <div class="row">
+    <div class="card half">
+      <h2>Oferta 1: Pacote <i>Controle do Caos PRO</i> — <span style="color:#ffd33d">$5</span></h2>
+      <p class="muted">Leve <b>Diário (75 dias)</b> + <b>Revisão Semanal</b>. Execução consistente, sem drama.</p>
+      <ul>
+        <li>Checklist diário (entrada/saída, emoções, lições)</li>
+        <li>Revisão semanal objetiva</li>
+        <li>Entrega imediata junto do seu eBook</li>
+      </ul>
+      <button class="btn" id="btnUps1">Adicionar por $5 (1 clique)</button>
+    </div>
+
+    <div class="card half">
+      <h2>Oferta 2: <i>Planejamento Controle do Caos</i> — <span style="color:#ffd33d">$3</span></h2>
+      <p class="muted">Plano direto de rotinas, metas, gerenciamento e revisão. Sem enrolação.</p>
+      <ul>
+        <li>Planejamento semanal/mensal prático</li>
+        <li>Rotina operacional + regras de consistência</li>
+        <li>Entrega imediata junto do seu eBook</li>
+      </ul>
+      <button class="btn" id="btnUps2">Adicionar por $3 (1 clique)</button>
+    </div>
+  </div>
+
+  <p class="muted">Estas ofertas valem apenas nesta página.</p>
+  <p><a href="/landing/index.html">Voltar à página inicial</a></p>
+</div>
+<script>
+  const params = new URLSearchParams(location.search);
+  const sessionId = params.get("session_id");
+  async function post(url){
+    const r = await fetch(url, {
+      method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({ session_id: sessionId })
+    });
+    const data = await r.json();
+    if (data.url) location.href = data.url; else alert("Não foi possível iniciar o upsell.");
+  }
+  document.getElementById("btnUps1").onclick = () => post("/api/create-upsell-session");
+  document.getElementById("btnUps2").onclick = () => post("/api/create-upsell2-session");
+</script>
+</body>
+</html>
